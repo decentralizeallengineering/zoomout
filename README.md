@@ -1,8 +1,10 @@
+![After the same test fails three times the hook suggests stepping back; the agent must choose continue, pivot or simplify](docs/result.png)
+
 # zoomout
 
-[![tests](https://github.com/decentralizeallengineering/zoomout/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/zoomout/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+**Makes a stuck coding agent step back.** It compares its approach with how experts in the field work, and must end with CONTINUE, PIVOT or SIMPLIFY.
 
-zoomout makes a stuck coding agent step back, compare its approach with how experts in the field work, and end with CONTINUE, PIVOT or SIMPLIFY.
+[![tests](https://github.com/decentralizeallengineering/zoomout/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/zoomout/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/zoomout?color=1C2A4C)](https://github.com/decentralizeallengineering/zoomout/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/zoomout#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
 
 ## Install
 
