@@ -246,16 +246,18 @@ def _claude_fresh(cmd, text, timeout):
     if not exe:
         return 127, "", f"{cmd[0]} not found on PATH"
     exe = os.path.abspath(exe)
-    with tempfile.TemporaryDirectory(prefix="zoomout-", ignore_cleanup_errors=True) as tmp:
+    tmp = tempfile.mkdtemp(prefix="zoomout-")
+    try:
         work, config = os.path.join(tmp, "work"), os.path.join(tmp, "config")
         os.mkdir(work)
         os.mkdir(config)
-        try:
-            proc = subprocess.run([exe, *cmd[1:]], input=text, cwd=work, env=dict(os.environ, CLAUDE_CONFIG_DIR=config),
-                                  capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                  timeout=timeout, check=False)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            return 2, "", str(exc)
+        proc = subprocess.run([exe, *cmd[1:]], input=text, cwd=work, env=dict(os.environ, CLAUDE_CONFIG_DIR=config),
+                              capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              timeout=timeout, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return 2, "", str(exc)
+    finally:  # TemporaryDirectory can pass over what Windows still holds only from Python 3.10 on
+        shutil.rmtree(tmp, ignore_errors=True)
     return proc.returncode, proc.stdout, proc.stderr
 
 
